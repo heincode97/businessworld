@@ -64,4 +64,8 @@
 
 body.is-nav-open {
   overflow: hidden;
+
+  .site-header {
+    z-index: 1050;
+  }
 }

@@ -16,6 +16,7 @@
   }
 
   a:focus-visible,
+  &__close:focus-visible,
   &__toggle:focus-visible {
     outline: 2px solid rgba($color-primary, 0.45);
     outline-offset: 2px;
@@ -33,6 +34,7 @@
 @include media-up(lg) {
   .dd-nav-burger,
   .dd-nav-overlay,
+  .dd-nav__close,
   .dd-nav__toggle {
     display: none;
   }
@@ -208,8 +210,6 @@
 // mobile hamburger, off-canvas drawer and multi-level accordion
 @include media-down(lg) {
   .dd-nav-burger {
-    position: relative;
-    z-index: 1060;
     display: inline-flex;
     flex-direction: column;
     align-items: center;
@@ -235,25 +235,6 @@
       height: 1.5px;
       border-radius: $radius-full;
       background-color: currentColor;
-      transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease, width 0.2s ease;
-    }
-
-    &.is-open {
-      span {
-        width: 16px;
-      }
-
-      span:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
-      }
-
-      span:nth-child(2) {
-        opacity: 0;
-      }
-
-      span:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
-      }
     }
   }
 
@@ -284,7 +265,7 @@
     max-width: 380px;
     height: 100vh;
     height: 100dvh;
-    padding: 50px $space-4 $space-6;
+    padding: $space-3 $space-4 $space-6;
     background-color: $color-white;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -294,16 +275,62 @@
     transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.3s;
 
     body.admin-bar & {
-      padding-top: 112px;
+      top: 32px;
+      height: calc(100vh - 32px);
+      height: calc(100dvh - 32px);
 
       @include media-down(md) {
-        padding-top: 122px;
+        top: 46px;
+        height: calc(100vh - 46px);
+        height: calc(100dvh - 46px);
       }
     }
 
     &.is-open {
       transform: translateX(0);
       visibility: visible;
+    }
+
+    &__close {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 0 $space-2 auto;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      background-color: $color-white;
+      border: 0;
+      border-radius: $radius-md;
+      color: $color-title;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 1.5px;
+        border-radius: $radius-full;
+        background-color: currentColor;
+      }
+
+      &::before {
+        transform: rotate(45deg);
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+      }
+
+      &:hover {
+        background-color: $color-tertiary-3;
+        color: $color-primary;
+      }
     }
 
     &__list {

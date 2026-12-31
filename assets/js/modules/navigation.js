@@ -14,7 +14,7 @@ export const initNavigation = ($) => {
 
   const closeDrawer = () => {
     $nav.removeClass('is-open');
-    $burger.removeClass('is-open').attr('aria-expanded', 'false');
+    $burger.attr('aria-expanded', 'false');
     $overlay.removeClass('is-open');
     $body.removeClass('is-nav-open');
   };
@@ -22,12 +22,12 @@ export const initNavigation = ($) => {
   $burger.on('click', () => {
     const isOpen = !$nav.hasClass('is-open');
     $nav.toggleClass('is-open', isOpen);
-    $burger.toggleClass('is-open', isOpen).attr('aria-expanded', String(isOpen));
+    $burger.attr('aria-expanded', String(isOpen));
     $overlay.toggleClass('is-open', isOpen);
     $body.toggleClass('is-nav-open', isOpen);
   });
 
-  $overlay.on('click', closeDrawer);
+  $overlay.add('.dd-nav__close').on('click', closeDrawer);
 
   $(document).on('keydown', (e) => {
     if (e.key === 'Escape') closeDrawer();
