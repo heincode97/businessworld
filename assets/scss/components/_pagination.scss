@@ -1,0 +1,48 @@
+// =============================================================================
+// COMPONENT: PAGINATION
+// =============================================================================
+
+.dd-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: $space-8;
+  margin-bottom: $space-8;
+
+  .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 $space-3;
+    font-family: $font-secondary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-title;
+    background-color: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    text-decoration: none;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $color-tertiary-3;
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+
+    &.current {
+      background-color: $color-primary;
+      border-color: $color-primary;
+      color: $color-white;
+    }
+
+    &.dots {
+      border: none;
+      background: transparent;
+      color: $color-text-2;
+    }
+  }
+}

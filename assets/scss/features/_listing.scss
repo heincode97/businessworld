@@ -1,0 +1,18 @@
+// local component variables
+$listing-gap: $space-6;
+
+.dd-listing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $listing-gap;
+  margin-top: $space-6;
+  margin-bottom: $space-8;
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include media-up(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

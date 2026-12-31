@@ -1,0 +1,18 @@
+// base html styles
+body {
+  font-family: $font-primary;
+  font-size: $font-size-body;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body;
+  color: $color-text;
+  background-color: $bg-light-grey;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

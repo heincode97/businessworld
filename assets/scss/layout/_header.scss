@@ -1,0 +1,67 @@
+// header layout
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: $color-white;
+  border-bottom: 1px solid rgba($color-black, 0.07);
+  box-shadow: 0 2px 12px rgba($color-black, 0.04);
+
+  body.admin-bar & {
+    top: 32px;
+
+    @include media-down(md) {
+      top: 46px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-5;
+    min-height: 76px;
+
+    @include media-down(lg) {
+      min-height: 68px;
+    }
+  }
+
+  &__brand {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    .custom-logo-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    img {
+      max-height: 44px;
+      width: auto;
+      display: block;
+    }
+  }
+
+  &__logo-text {
+    font-family: $font-secondary;
+    font-size: 20px;
+    font-weight: $font-weight-bold;
+    line-height: 1.2;
+    color: $color-title;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+      text-decoration: none;
+    }
+  }
+}
+
+body.is-nav-open {
+  overflow: hidden;
+}

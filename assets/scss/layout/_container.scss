@@ -1,0 +1,30 @@
+// container layout
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;  
+
+  &--narrow {
+    max-width: 860px;
+  }
+
+  &--fluid {
+    max-width: 100%;
+  }
+}
+
+.elementor-page main {
+  padding-inline: 0;
+}
+
+.container,
+.e-con.e-parent>.e-con-inner,
+.e-con-boxed.e-grid>.e-con-inner,
+.elementor-section.elementor-section-boxed>.elementor-container {
+  box-sizing: border-box;
+  padding-inline: $gutter-width;
+
+  @include media-down($bp-lg) {
+    padding-inline: 16px;
+  }
+}

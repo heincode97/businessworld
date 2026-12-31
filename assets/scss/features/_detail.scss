@@ -1,0 +1,23 @@
+.dd-detail-hero {
+  padding: $space-9 0 $space-6;
+  background-color: $color-tertiary-3;
+  margin-bottom: $space-8;
+
+  &__title {
+    font-size: $font-size-h1;
+    margin-bottom: $space-3;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    color: $color-text-2;
+    font-size: $font-size-sm;
+  }
+}
+
+.dd-detail-content {
+  line-height: 1.7;
+  font-size: 1.0625rem;
+}

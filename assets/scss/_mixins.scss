@@ -1,0 +1,83 @@
+// responsive breakpoint mixins
+@mixin media-up($bp) {
+  @if $bp == sm { @media (min-width: $bp-sm) { @content; } }
+  @else if $bp == md { @media (min-width: $bp-md) { @content; } }
+  @else if $bp == lg { @media (min-width: $bp-lg) { @content; } }
+  @else if $bp == xl { @media (min-width: $bp-xl) { @content; } }
+  @else { @media (min-width: $bp) { @content; } }
+}
+
+@mixin media-down($bp) {
+  @if $bp == sm { @media (max-width: ($bp-sm - 1px)) { @content; } }
+  @else if $bp == md { @media (max-width: ($bp-md - 1px)) { @content; } }
+  @else if $bp == lg { @media (max-width: ($bp-lg - 1px)) { @content; } }
+  @else if $bp == xl { @media (max-width: ($bp-xl - 1px)) { @content; } }
+  @else { @media (max-width: ($bp - 1px)) { @content; } }
+}
+
+@mixin font-primary {
+  font-family: $font-primary;
+}
+
+@mixin font-secondary {
+  font-family: $font-secondary;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin smooth-transition($props: (all), $duration: $transition-duration, $timing: $transition-timing) {
+  transition-property: $props;
+  transition-duration: $duration;
+  transition-timing-function: $timing;
+}
+
+@mixin focus-visible-ring($color: $color-primary, $offset: 2px) {
+  outline: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+// padding mixins
+@mixin padding($desktop, $mobile: md) {
+  padding: map-get($padding-spacing, $desktop) $horizontal-padding;
+
+  @include mobile {
+    padding: map-get($padding-spacing, $mobile) $horizontal-padding;
+  }
+}
+
+@mixin padding-vertical($desktop, $mobile: mobile) {
+  padding-top: map-get($padding-spacing, $desktop);
+  padding-bottom: map-get($padding-spacing, $desktop);
+
+  @include mobile {
+    padding-top: map-get($padding-spacing, $mobile);
+    padding-bottom: map-get($padding-spacing, $mobile);
+  }
+}
+
+@mixin padding-bottom($desktop, $mobile: mobile) {
+  padding-bottom: map-get($padding-spacing, $desktop);
+
+  @include mobile {
+    padding-bottom: map-get($padding-spacing, $mobile);
+  }
+}

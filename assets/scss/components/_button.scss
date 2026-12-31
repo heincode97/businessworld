@@ -1,0 +1,201 @@
+// button component
+.dd-btn {
+  @include flex-center;
+  @include focus-visible-ring;
+  @include smooth-transition((background-color, color, border-color, box-shadow, transform));
+
+  position: relative;
+  box-sizing: border-box;
+  font-weight: $font-weight-medium;
+  line-height: 1.25;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  border: 1.5px solid transparent;
+
+  // label
+  &__label {
+    display: inline-block;
+    line-height: inherit;
+  }
+
+  // icon
+  &__icon {
+    @include flex-center;
+    flex-shrink: 0;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      @include smooth-transition((transform));
+
+      path {
+        stroke: currentColor;
+      }
+    }
+
+    img,
+    .dd-btn__img {
+      width: 18px;
+      height: 18px;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      @include smooth-transition((transform));
+    }
+  }
+
+  // size: md (default)
+  &,
+  &--md {
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: $font-size-body;
+    gap: 8px;
+    border-radius: 6px;
+  }
+
+  // size: sm
+  &--sm {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: $font-size-sm;
+    gap: 6px;
+    border-radius: 4px;
+
+
+    .dd-btn__icon svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  // width modifier
+  &--full {
+    width: 100%;
+  }
+
+  // state: hover
+  &:hover:not(:disabled):not(.is-disabled) {
+    transform: translateY(-1px);
+    text-decoration: none;
+
+    .dd-btn__icon svg {
+      transform: translateX(3px);
+    }
+  }
+
+  // state: focus
+  &:focus {
+    outline: none;
+  }
+
+  // state: active
+  &:active:not(:disabled):not(.is-disabled) {
+    transform: scale(0.98);
+  }
+
+  // state: focus-active
+  &:focus:active:not(:disabled):not(.is-disabled),
+  &:focus-visible:active:not(:disabled):not(.is-disabled) {
+    transform: scale(0.98);
+  }
+
+  // state: disabled and is-disabled
+  &:disabled,
+  &.is-disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none !important;
+  }
+
+  // variant: primary (default & solid)
+  &,
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+    border-color: $color-primary;
+
+    .dd-btn__icon svg {
+      stroke: $color-white;
+    }
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-hover;
+      border-color: $color-primary-hover;
+      color: $color-white;
+    }
+
+    &:active:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-active;
+      border-color: $color-primary-active;
+    }
+
+    &:focus-visible {
+      outline-color: $color-primary;
+    }
+
+    &:focus:active:not(:disabled):not(.is-disabled),
+    &:focus-visible:active:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-dark;
+      border-color: $color-primary-dark;
+      outline-color: $color-primary-dark;
+    }
+  }
+
+  // variant: outline
+  &--outline {
+    background-color: transparent;
+    color: $color-primary;
+    border-color: $color-primary;
+
+
+    .dd-btn__icon svg {
+      stroke: $color-primary;
+    }
+
+    &:hover:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary;
+      color: $color-white;
+      border-color: $color-primary;
+
+      .dd-btn__icon svg {
+        stroke: $color-white;
+      }
+    }
+
+    &:active:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-active;
+      border-color: $color-primary-active;
+      color: $color-white;
+
+      .dd-btn__icon svg {
+        stroke: $color-white;
+      }
+    }
+
+    &:focus-visible {
+      outline-color: $color-primary;
+    }
+
+    &:focus:active:not(:disabled):not(.is-disabled),
+    &:focus-visible:active:not(:disabled):not(.is-disabled) {
+      background-color: $color-primary-dark;
+      border-color: $color-primary-dark;
+      outline-color: $color-primary;
+      color: $color-white;
+
+      .dd-btn__icon svg {
+        stroke: $color-white;
+      }
+    }
+  }
+}

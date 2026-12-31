@@ -1,0 +1,53 @@
+a img,
+img {
+  &.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  &.alignnone {
+    margin: 5px 20px 20px 0;
+  }
+  &.alignright {
+    float: right;
+    margin: 5px 0 20px 20px;
+  }
+  &.alignleft {
+    float: left;
+    margin: 5px 20px 20px 0;
+  }
+}
+
+// padding classes
+body {
+  // all side padding
+  .p {
+    &-sm  { @include padding(sm); }
+    &-md  { @include padding(md); }
+    &-lg  { @include padding(lg); }
+    &-xl  { @include padding(xl); }
+    &-xxl { @include padding(xxl); }
+  }
+
+  // vertical padding
+  .pd {
+    &-sm  { @include padding-vertical(sm); }
+    &-md  { @include padding-vertical(md); }
+    &-lg  { @include padding-vertical(lg); }
+    &-xl  { @include padding-vertical(xl); }
+    &-xxl { @include padding-vertical(xxl); }
+  }
+
+  // bottom padding
+  .pb {
+    &-sm  { @include padding-bottom(sm); }
+    &-md  { @include padding-bottom(md); }
+    &-lg  { @include padding-bottom(lg); }
+    &-xl  { @include padding-bottom(xl); }
+    &-xxl { @include padding-bottom(xxl); }
+  }
+}
+
+// theme flex shorthands
+.flex-center  { @include flex-center; }
+.flex-between { @include flex-between; }

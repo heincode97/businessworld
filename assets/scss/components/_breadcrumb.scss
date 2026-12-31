@@ -1,0 +1,38 @@
+.dd-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-2;
+  margin-bottom: $space-5;
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+
+    &::after {
+      content: '/';
+      color: $color-text-3;
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+  }
+
+  &__link {
+    color: $color-text-2;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__current {
+    color: $color-title;
+    font-weight: $font-weight-medium;
+  }
+}

@@ -1,0 +1,82 @@
+$card-border-radius: $radius-lg;
+$card-padding:       $space-5;
+$card-bg:            $color-white;
+$card-shadow:        $shadow-sm;
+
+.dd-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $card-bg;
+  border: 1px solid $color-grey;
+  border-radius: $card-border-radius;
+  box-shadow: $card-shadow;
+  overflow: hidden;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform $transition-slow;
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  &__body {
+    padding: $card-padding;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  &__meta {
+    font-size: $font-size-xs;
+    color: $color-text-2;
+    margin-bottom: $space-2;
+  }
+
+  &__title {
+    font-size: $font-size-h4;
+    color: $color-title;
+    margin-bottom: $space-2;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__text {
+    color: $color-text;
+    font-size: $font-size-body;
+    line-height: $line-height-body;
+    margin-bottom: $space-4;
+    flex-grow: 1;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: $space-3;
+    border-top: 1px solid $color-grey;
+    margin-top: auto;
+  }
+}
